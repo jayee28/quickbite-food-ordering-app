@@ -1,16 +1,156 @@
-# React + Vite
+# QuickBite – Food Ordering App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+QuickBite is a responsive food-ordering web application built with React. It displays restaurant information dynamically through reusable components and structured restaurant data.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Responsive navigation header
+- Restaurant listing section
+- Reusable restaurant card component
+- Restaurant images loaded through Swiggy CDN
+- Restaurant name, cuisines and location
+- Rating and total ratings
+- Cost for two
+- Delivery time and distance
+- Dynamic rendering using `map()`
+- Responsive card layout
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- JavaScript
+- HTML5
+- CSS3
+- Vite
 
-## Expanding the ESLint configuration
+## React Concepts Used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Functional components
+- Props
+- Object destructuring
+- Nested object destructuring
+- Array rendering with `map()`
+- Unique React `key`
+- Reusable UI components
+- Conditional values
+
+## Component Structure
+
+```text
+AppLayout
+├── Header
+└── Body
+    └── RestaurantCard
+```
+
+## Data Flow
+
+```text
+restaurantList
+      ↓
+    map()
+      ↓
+RestaurantCard
+      ↓
+Restaurant information displayed in the UI
+```
+
+## Project Structure
+
+```text
+quickbite/
+├── public/
+├── src/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
+├── index.html
+├── package.json
+└── README.md
+```
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone <repository-url>
+```
+
+Go inside the project directory:
+
+```bash
+cd quickbite
+```
+
+Install the dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in the terminal, usually:
+
+```text
+http://localhost:5173
+```
+
+## Restaurant Rendering
+
+Restaurant information is stored as an array of objects and rendered dynamically:
+
+```jsx
+{restaurantList.map((restaurant) => (
+  <RestaurantCard
+    key={restaurant.id}
+    resData={restaurant}
+  />
+))}
+```
+
+Each restaurant object is passed to `RestaurantCard` through the `resData` prop.
+
+## Image CDN
+
+Restaurant images use the following Swiggy CDN base URL:
+
+```js
+const CDN_URL =
+  "https://media-assets.swiggy.com/swiggy/image/upload/";
+```
+
+The complete image URL is generated using:
+
+```jsx
+<img
+  src={CDN_URL + cloudinaryImageId}
+  alt={name}
+/>
+```
+
+## Planned Features
+
+- Search restaurants
+- Filter by rating
+- Online/offline restaurant data
+- Shimmer loading interface
+- Restaurant menu page
+- Add-to-cart functionality
+- Login and authentication
+- Routing with React Router
+- Responsive mobile navigation
+- Backend API integration
+
+## Author
+
+**Jayeeta Barman**
+
+Full-Stack Developer exploring React, Generative AI, RAG and AI Agents.

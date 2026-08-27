@@ -1,7 +1,27 @@
+/* =========================
+   Global
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #222222;
+}
+
+/* =========================
+   Header
+========================= */
+
 .Header {
   width: calc(100% - 40px);
   min-height: 80px;
-
   margin: 20px auto 0;
   padding: 10px 6%;
 
@@ -9,25 +29,23 @@
   align-items: center;
   justify-content: space-between;
 
-  background-color: white;
-  border: 2px solid black;
+  background-color: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 8px;
 }
-/* Logo */
 
 .logo-container {
-  height: 100%;
   display: flex;
   align-items: center;
+  height: 100%;
 }
 
 .logo {
+  display: block;
   width: 120px;
   height: 65px;
   object-fit: contain;
-  display: block;
 }
-
-/* Navigation */
 
 .nav-items ul {
   display: flex;
@@ -51,30 +69,141 @@
   color: #ff4d30;
 }
 
-/* Mobile */
+/* =========================
+   Login button
+========================= */
 
-@media (max-width: 600px) {
-  .Header {
-    height: auto;
-    padding: 12px 20px;
-  }
+.login-btn {
+  min-width: 100px;
+  height: 42px;
+  padding: 0 20px;
 
-  .logo {
-    width: 90px;
-    height: 50px;
-  }
+  border: 1px solid #ff4d30;
+  border-radius: 8px;
+  background-color: #ff4d30;
+  color: #ffffff;
 
-  .nav-items ul {
-    gap: 14px;
-  }
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
 
-  .nav-items li {
-    font-size: 13px;
-  }
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
+.login-btn:hover {
+  background-color: #ffffff;
+  color: #ff4d30;
+  transform: translateY(-2px);
+}
+
+.login-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================
+   Search and filter controls
+========================= */
+
+.filter-container {
+  width: 88%;
+  margin: 30px auto 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Joined search input + button */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.search-input,
+.search-box input {
+  width: 300px;
+  height: 44px;
+  padding: 0 14px;
+
+  border: 1px solid #ff4d30;
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+
+  background-color: #ffffff;
+  outline: none;
+  font-size: 15px;
+}
+
+.search-input:focus,
+.search-box input:focus {
+  box-shadow: inset 0 0 0 1px #ff4d30;
+}
+
+/* Search button */
+
+.search-btn,
+.search-box button {
+  width: 120px;
+  height: 44px;
+  padding: 0 16px;
+
+  border: 1px solid #ff4d30;
+  border-radius: 0 8px 8px 0;
+
+  background-color: #ff4d30;
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.search-btn:hover,
+.search-box button:hover {
+  background-color: #df351c;
+}
+
+/* Top Rated button */
+
+.filter-btn {
+  width: 190px;
+  height: 44px;
+  padding: 0 16px;
+
+  border: 1px solid #ff4d30;
+  border-radius: 8px;
+
+  background-color: #ff4d30;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.filter-btn:hover {
+  background-color: #ffffff;
+  color: #ff4d30;
+}
+
+/* =========================
+   Main restaurant section
+========================= */
+
 .main-container {
-  padding: 45px 6%;
+  padding: 35px 6% 45px;
 }
 
 .section-title {
@@ -83,14 +212,27 @@
   font-size: 28px;
 }
 
+.restaurant-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* =========================
+   Restaurant card
+========================= */
+
 .restaurant-card {
   width: 100%;
   overflow: hidden;
+
   background-color: #ffffff;
   border: 1px solid #e8e8e8;
   border-radius: 16px;
   box-shadow: 0 7px 22px rgba(0, 0, 0, 0.09);
+
   cursor: pointer;
+
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
@@ -108,10 +250,11 @@
 }
 
 .restaurant-image {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
+
   transition: transform 0.3s ease;
 }
 
@@ -119,14 +262,18 @@
   transform: scale(1.05);
 }
 
-.offer-badge {
+.offer-badge,
+.cost-badge {
   position: absolute;
   left: 12px;
   bottom: 12px;
+
   padding: 7px 11px;
   border-radius: 7px;
-  background-color: #ff4d30;
+
+  background-color: rgba(0, 0, 0, 0.78);
   color: #ffffff;
+
   font-size: 13px;
   font-weight: 700;
 }
@@ -149,10 +296,13 @@
 
 .restaurant-rating {
   flex-shrink: 0;
+
   padding: 5px 9px;
   border-radius: 7px;
+
   background-color: #198754;
   color: #ffffff;
+
   font-size: 13px;
   font-weight: 700;
 }
@@ -160,45 +310,246 @@
 .cuisine {
   margin: 9px 0 14px;
   overflow: hidden;
+
   color: #777777;
   font-size: 14px;
+
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.restaurant-location {
+  margin-bottom: 14px;
+  color: #555555;
+  font-size: 14px;
 }
 
 .restaurant-details {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   padding-top: 13px;
   border-top: 1px solid #eeeeee;
+
   color: #555555;
   font-size: 13px;
 }
 
-.restaurant-container {
+.total-ratings {
+  margin-top: 12px;
+  color: #888888;
+  font-size: 12px;
+}
+
+/* =========================
+   Shimmer UI
+========================= */
+
+.shimmer-main {
+  padding: 45px 6%;
+}
+
+.shimmer-filter {
+  width: 190px;
+  height: 42px;
+  margin-bottom: 35px;
+  border-radius: 8px;
+}
+
+.shimmer-title {
+  width: 280px;
+  height: 32px;
+  margin-bottom: 24px;
+  border-radius: 6px;
+}
+
+.shimmer-container {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
 
-.filter {
-  margin: 30px 6% 0;
-}
+.shimmer-card {
+  width: 100%;
+  overflow: hidden;
 
-.filter-btn {
-  padding: 10px 18px;
-  border: 1px solid #ff4d30;
-  border-radius: 8px;
-  background-color: #ff4d30;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.filter-btn:hover {
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
   background-color: #ffffff;
-  color: #ff4d30;
+}
+
+.shimmer-image {
+  width: 100%;
+  height: 200px;
+}
+
+.shimmer-info {
+  padding: 17px;
+}
+
+.shimmer-heading {
+  width: 70%;
+  height: 24px;
+  margin-bottom: 14px;
+  border-radius: 5px;
+}
+
+.shimmer-text {
+  width: 100%;
+  height: 14px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
+
+.shimmer-text.short {
+  width: 60%;
+}
+
+.shimmer-details {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #eeeeee;
+}
+
+.shimmer-small {
+  width: 35%;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.shimmer-filter,
+.shimmer-title,
+.shimmer-image,
+.shimmer-heading,
+.shimmer-text,
+.shimmer-small {
+  background: linear-gradient(
+    90deg,
+    #eeeeee 25%,
+    #f7f7f7 50%,
+    #eeeeee 75%
+  );
+
+  background-size: 200% 100%;
+  animation: shimmer-loading 1.4s infinite;
+}
+
+@keyframes shimmer-loading {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* =========================
+   Responsive layout
+========================= */
+
+@media (max-width: 1200px) {
+  .restaurant-container,
+  .shimmer-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .Header {
+    padding: 10px 25px;
+  }
+
+  .nav-items ul {
+    gap: 16px;
+  }
+
+  .restaurant-container,
+  .shimmer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-container {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .filter-btn {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 600px) {
+  .Header {
+    min-height: auto;
+    padding: 12px 20px;
+  }
+
+  .logo {
+    width: 90px;
+    height: 50px;
+  }
+
+  .nav-items ul {
+    gap: 12px;
+  }
+
+  .nav-items li {
+    font-size: 13px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .search-input,
+  .search-box input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 550px) {
+  .Header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav-items {
+    width: 100%;
+  }
+
+  .nav-items ul {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .main-container,
+  .shimmer-main {
+    padding: 25px 20px;
+  }
+
+  .restaurant-container,
+  .shimmer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-container {
+    width: calc(100% - 40px);
+  }
+
+  .search-btn,
+  .search-box button {
+    width: 100px;
+  }
+
+  .filter-btn {
+    width: 100%;
+  }
 }

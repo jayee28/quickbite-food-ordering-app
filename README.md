@@ -1,73 +1,87 @@
 # QuickBite – Food Ordering App
 
-QuickBite is a responsive food-ordering web application built with React and Vite. It fetches live restaurant data from an external API and dynamically renders the interface using reusable components, props, React Hooks and conditional rendering.
+QuickBite is a responsive food-ordering web application built with React and Vite. It fetches restaurant data from an external API and renders reusable restaurant cards with search, filtering, loading states and dynamic routing.
 
 ## Features Implemented
 
 - Responsive navigation header
-- Dynamic restaurant listing
-- Live restaurant data fetched from an API
-- Reusable restaurant card component
+- Live restaurant listing
 - Restaurant search by name
 - Top-rated restaurant filtering
-- Login/Logout button toggle
-- Shimmer UI while data is loading
+- Reusable restaurant cards
+- Shimmer loading interface
+- Login/Logout UI toggle
+- Nested routing
+- Dynamic restaurant routes
+- Restaurant-specific menu page
+- Custom 404 error page
+- Responsive footer
+- Responsive card grid
 - API error handling
-- Restaurant images loaded through Swiggy CDN
-- Restaurant name, cuisines and location
-- Rating and total ratings
-- Cost for two
-- Delivery time and distance
-- Responsive restaurant card layout
-- Modular component structure
-- Constants and reusable data stored separately
+- Constants stored separately
 
 ## Tech Stack
 
 - React
 - JavaScript
+- React Router
 - HTML5
 - CSS3
 - Vite
-- Swiggy Restaurant API
+- Swiggy restaurant listing API
 
 ## React Concepts Used
 
-- React elements
 - JSX
 - Functional components
 - Component composition
 - Props
-- Default and named exports
-- Object destructuring
+- Props destructuring
 - Nested object destructuring
-- Array rendering with `map()`
-- Array filtering with `filter()`
-- Unique and stable React keys
-- `useState` Hook
-- `useEffect` Hook
-- Event handling with `onClick`
+- Default and named exports
+- `map()` and `filter()`
+- Stable React keys
+- `useState`
+- `useEffect`
+- `useParams`
 - Controlled inputs
+- Event handling
 - Conditional rendering
-- State-based UI rendering
 - Optional chaining
-- API data fetching
+- API fetching with `fetch()`
 - Asynchronous JavaScript
+- Shimmer UI
 - Virtual DOM
-- React reconciliation
+- Reconciliation
 - React Fiber fundamentals
+
+## React Router Concepts Used
+
+- `createBrowserRouter`
+- `RouterProvider`
+- Nested routes
+- `Outlet`
+- `Link`
+- Dynamic route parameters
+- `useParams`
+- Route error handling
+- `errorElement`
 
 ## Component Structure
 
 ```text
 AppLayout
 ├── Header
-│   └── Login/Logout toggle
-└── Body
-    ├── Search
-    ├── Filters
-    ├── Shimmer
-    └── RestaurantCard
+├── Outlet
+│   ├── Body
+│   │   ├── Search
+│   │   └── RestaurantCard
+│   ├── About
+│   ├── Contact
+│   └── RestaurantMenu
+└── Footer
+
+ErrorPage
 ```
 
 ## Project Structure
@@ -75,12 +89,20 @@ AppLayout
 ```text
 quickbite/
 ├── public/
+│   └── menu-data/
+│       └── 3638.json
 ├── src/
 │   ├── components/
 │   │   ├── Header.jsx
 │   │   ├── Body.jsx
+│   │   ├── Search.jsx
 │   │   ├── RestaurantCard.jsx
-│   │   └── Shimmer.jsx
+│   │   ├── RestaurantMenu.jsx
+│   │   ├── Shimmer.jsx
+│   │   ├── About.jsx
+│   │   ├── Contact.jsx
+│   │   ├── Footer.jsx
+│   │   └── ErrorPage.jsx
 │   ├── utils/
 │   │   ├── constants.js
 │   │   └── restlist.jsx
@@ -120,334 +142,377 @@ Start the development server:
 npm run dev
 ```
 
-Open the local development URL, usually:
+Open:
 
 ```text
 http://localhost:5173
 ```
 
-## Application Data Flow
+## Restaurant Data Flow
 
 ```text
-Body component renders
-        ↓
-Restaurant state is initially empty
-        ↓
-Shimmer UI is displayed
-        ↓
+Body renders
+      ↓
+Shimmer UI appears
+      ↓
 useEffect executes
-        ↓
-fetchData() calls the API
-        ↓
+      ↓
+Restaurant API is called
+      ↓
 Response is converted to JSON
-        ↓
-Restaurant data is extracted
-        ↓
+      ↓
+Restaurant information is extracted
+      ↓
 State is updated
-        ↓
-Body component re-renders
-        ↓
-Restaurant cards are displayed
+      ↓
+Body re-renders
+      ↓
+Restaurant cards appear
 ```
 
 ## Fetching Restaurant Data
-
-The API call runs after the component mounts:
 
 ```jsx
 useEffect(() => {
   fetchData();
 }, []);
-```
 
-Restaurant data is fetched asynchronously:
-
-```jsx
 const fetchData = async () => {
-  try {
-    const response = await fetch(API_URL);
+  const response = await fetch(RESTAURANT_API);
+  const json = await response.json();
 
-    if (!response.ok) {
-      throw new Error("Failed to fetch restaurant data");
-    }
+  const restaurants =
+    json?.data?.cards?.[1]?.card?.card
+      ?.gridElements?.infoWithStyle
+      ?.restaurants;
 
-    const json = await response.json();
+  const restaurantInfo = restaurants.map(
+    (restaurant) => restaurant.info
+  );
 
-    const restaurants =
-      json?.data?.cards?.[1]?.card?.card
-        ?.gridElements?.infoWithStyle?.restaurants;
-
-    const restaurantInfo = restaurants.map(
-      (restaurant) => restaurant.info
-    );
-
-    setAllRestaurants(restaurantInfo);
-    setResList(restaurantInfo);
-  } catch (error) {
-    console.error("Failed to fetch restaurants:", error);
-  }
+  setAllRestaurants(restaurantInfo);
+  setResList(restaurantInfo);
 };
 ```
 
-Optional chaining prevents errors when a nested property is missing.
+Two separate states are maintained:
 
-## Dynamic Restaurant Rendering
+```jsx
+const [allRestaurants, setAllRestaurants] =
+  useState([]);
 
-The restaurant list is rendered dynamically using `map()`:
+const [resList, setResList] =
+  useState([]);
+```
+
+- `allRestaurants` stores the original API data.
+- `resList` stores the restaurants currently displayed.
+
+## Restaurant Rendering
 
 ```jsx
 {resList.map((restaurant) => (
-  <RestaurantCard
+  <Link
+    className="restaurant-link"
     key={restaurant.id}
-    resData={restaurant}
-  />
+    to={`/restaurants/${restaurant.id}`}
+  >
+    <RestaurantCard resData={restaurant} />
+  </Link>
 ))}
 ```
 
-Each restaurant object is passed to `RestaurantCard` through the `resData` prop.
-
-A stable restaurant ID is used as the React `key` instead of the array index.
-
-## Props and Destructuring
-
-`RestaurantCard` receives and destructures restaurant data:
-
-```jsx
-const RestaurantCard = ({ resData }) => {
-  const {
-    name,
-    cloudinaryImageId,
-    locality,
-    costForTwo,
-    cuisines,
-    avgRating,
-    totalRatingsString,
-    sla: {
-      slaString,
-      lastMileTravelString,
-    },
-  } = resData;
-
-  return (
-    // Restaurant card UI
-  );
-};
-```
-
-Nested destructuring extracts delivery information from the `sla` object.
-
-## Restaurant Filtering
-
-Top-rated restaurants are selected using `filter()`:
-
-```jsx
-const handleTopRated = () => {
-  const updatedList = allRestaurants.filter(
-    ({ avgRating }) => avgRating > 4.4
-  );
-
-  setResList(updatedList);
-};
-```
-
-Updating the state causes React to re-render the UI with the filtered restaurant list.
+The restaurant ID is used as a stable React key and as a dynamic route parameter.
 
 ## Restaurant Search
 
-Restaurant names are searched using a case-insensitive comparison:
+The Search component receives the original restaurant data and the state update function through props:
 
 ```jsx
-const filteredRestaurants = allRestaurants.filter(
-  ({ name }) =>
-    name.toLowerCase().includes(
-      searchText.toLowerCase()
-    )
-);
+<Search
+  allRestaurants={allRestaurants}
+  setResList={setResList}
+/>
+```
+
+Case-insensitive partial search:
+
+```jsx
+const filteredRestaurants =
+  allRestaurants.filter(({ name }) =>
+    name
+      .toLowerCase()
+      .includes(searchText.trim().toLowerCase())
+  );
 
 setResList(filteredRestaurants);
 ```
 
-The search input is connected to state:
+## Top-Rated Filter
 
 ```jsx
-<input
-  value={searchText}
-  onChange={(event) =>
-    setSearchText(event.target.value)
-  }
-/>
+const updatedList = allRestaurants.filter(
+  ({ avgRating }) => avgRating > 4.4
+);
+
+setResList(updatedList);
 ```
+
+Filtering updates the state and React re-renders the visible restaurant cards.
 
 ## Shimmer UI
 
-The Shimmer component is displayed while restaurant data is loading:
+While restaurant data is loading, the Shimmer component is displayed:
 
 ```jsx
-if (isLoading) {
-  return <Shimmer />;
-}
+return resList.length === 0 ? (
+  <Shimmer />
+) : (
+  <BodyContent />
+);
 ```
 
-Once the API response arrives, state is updated and React replaces the Shimmer UI with restaurant cards.
+A separate loading state can also distinguish between loading and an empty search result.
 
 ## Login/Logout Toggle
 
-The login button text is managed using `useState`:
-
 ```jsx
-const [login, setLogin] = useState("Login");
-```
+const [btnName, setBtnName] =
+  useState("Login");
 
-The button toggles between Login and Logout:
-
-```jsx
 <button
-  className="login-btn"
   onClick={() =>
-    setLogin(
-      login === "Login" ? "Logout" : "Login"
+    setBtnName(
+      btnName === "Login"
+        ? "Logout"
+        : "Login"
     )
   }
 >
-  {login}
+  {btnName}
 </button>
 ```
 
-This is currently a UI state toggle and does not perform real authentication.
+This currently demonstrates UI state management and does not provide real authentication.
 
-## Image CDN
-
-The reusable image CDN URL is stored in `constants.js`:
-
-```js
-export const CDN_URL =
-  "https://media-assets.swiggy.com/swiggy/image/upload/";
-```
-
-It is combined with the restaurant image ID:
+## Routing Configuration
 
 ```jsx
-<img
-  src={CDN_URL + cloudinaryImageId}
-  alt={name}
-/>
+export const appRouter = createBrowserRouter([
+  {
+    path: "/",
+    element: <AppLayout />,
+    errorElement: <ErrorPage />,
+
+    children: [
+      {
+        index: true,
+        element: <Body />,
+      },
+      {
+        path: "about",
+        element: <About />,
+      },
+      {
+        path: "contact",
+        element: <Contact />,
+      },
+      {
+        path: "restaurants/:resId",
+        element: <RestaurantMenu />,
+      },
+    ],
+  },
+]);
 ```
 
-## Reconciliation and React Fiber
-
-When state changes, React creates a new element tree and compares it with the previous tree through reconciliation.
-
-Stable IDs help React determine which restaurant cards were added, removed or retained:
+`AppLayout` provides the common layout:
 
 ```jsx
-key={restaurant.id}
+const AppLayout = () => {
+  return (
+    <div className="app">
+      <Header />
+      <Outlet />
+      <Footer />
+    </div>
+  );
+};
 ```
 
-React Fiber manages rendering internally by dividing work into units that can be scheduled and prioritized.
+## Dynamic Restaurant Routing
+
+Every restaurant card links to a restaurant-specific URL:
+
+```jsx
+<Link to={`/restaurants/${restaurant.id}`}>
+  <RestaurantCard resData={restaurant} />
+</Link>
+```
+
+Example:
+
+```text
+/restaurants/3638
+```
+
+The dynamic ID is accessed inside the menu component:
+
+```jsx
+const { resId } = useParams();
+```
+
+Dynamic routing flow:
+
+```text
+Restaurant card click
+        ↓
+/restaurants/3638
+        ↓
+React Router matches :resId
+        ↓
+RestaurantMenu renders
+        ↓
+useParams() extracts 3638
+        ↓
+Restaurant-specific content loads
+```
+
+## Custom Error Page
+
+Invalid routes are handled through:
+
+```jsx
+errorElement: <ErrorPage />
+```
+
+Example invalid route:
+
+```text
+/not-found
+```
+
+The custom error page allows users to return home without reloading the application.
+
+## API Limitation
+
+The restaurant listing endpoint currently provides restaurant data. However, the Swiggy menu endpoint may return an empty `202 text/html` response when requested directly from localhost.
+
+For development, menu data can be loaded from local JSON:
+
+```jsx
+const response = await fetch(
+  `/menu-data/${resId}.json`
+);
+```
+
+A future backend will expose a stable menu endpoint.
 
 ## Learning Progress
 
 ### Chapter 1 – Inception
 
 - React and ReactDOM fundamentals
-- Creating React elements
-- Nested React elements
-- Rendering using `root.render()`
+- React elements
+- Nested elements
 - CDN fundamentals
-- Library vs framework
-- Git and GitHub fundamentals
+- Git and GitHub basics
 
 ### Chapter 2 – Igniting Our App
 
 - NPM and NPX
-- Dependencies and development dependencies
-- `package.json` and `package-lock.json`
-- JavaScript bundlers
-- Hot Module Replacement
+- Dependencies
+- Package files
+- Bundlers
+- HMR
 - Tree shaking
-- `.gitignore`
+- Gitignore
 - Development and production builds
 
 ### Chapter 3 – Laying the Foundation
 
 - JSX
-- `React.createElement()` vs JSX
-- Babel and JSX transformation
+- Babel
 - Functional components
 - Component composition
 - JSX attributes and expressions
 
 ### Chapter 4 – Building the Application
 
-- Food-ordering application layout
-- Header, Body and RestaurantCard components
-- Props and destructuring
-- Static and dynamic restaurant data
-- Rendering lists using `map()`
-- Stable IDs as React keys
+- Food-ordering application structure
+- Reusable components
+- Props
+- Destructuring
+- Dynamic restaurant cards
+- List rendering
+- Stable React keys
 - Virtual DOM
 - Reconciliation
 - React Fiber
 
 ### Chapter 5 – Let’s Get Hooked
 
-- Organizing components into separate files
-- Default and named imports/exports
-- Constants and configuration files
-- React Hooks fundamentals
-- State management using `useState`
+- Component organization
+- Default and named exports
+- Constants
+- React Hooks
+- `useState`
 - Event handling
 - Restaurant filtering
-- State-based UI re-rendering
 
 ### Chapter 6 – Exploring the World
 
-- Monolithic and microservice architecture
-- `useEffect` Hook
-- Effect dependency arrays
-- API calls using `fetch()`
-- Asynchronous JavaScript using `async/await`
-- Converting responses using `response.json()`
-- Extracting nested API data
+- `useEffect`
+- Dependency arrays
+- API calls
+- `async/await`
 - Optional chaining
 - Conditional rendering
-- Shimmer loading UI
+- Shimmer UI
 - Search functionality
-- Login/Logout state toggle
-- API error handling
+- Login/Logout toggle
 - CORS fundamentals
+- Error handling
+
+### Chapter 7 – Finding the Path
+
+- React Router
+- Nested routing
+- `RouterProvider`
+- `Outlet`
+- `Link`
+- Dynamic routing
+- `useParams`
+- Custom route errors
+- Common Header and Footer layout
 
 ## Learning Outcomes
 
 Through this project, I practised:
 
 - Building reusable React components
-- Passing data from parent to child using props
-- Rendering arrays using `map()`
-- Filtering arrays using `filter()`
-- Using stable IDs instead of array indexes
-- Managing UI state using `useState`
-- Running side effects using `useEffect`
-- Fetching and processing external API data
-- Building controlled search inputs
+- Managing state with Hooks
+- Fetching and processing external data
+- Rendering data-driven interfaces
+- Searching and filtering restaurant data
 - Handling loading and error states
-- Rendering UI conditionally
-- Understanding React re-rendering and reconciliation
-- Organizing components, constants and mock data
+- Creating nested and dynamic routes
+- Accessing URL parameters
+- Navigating without page reloads
+- Maintaining stable component identity with keys
+- Organizing components and utility modules
 
 ## Next Steps
 
-- Add a Show All Restaurants button
-- Add cuisine-based filters
-- Add multiple rating filters
-- Improve API error UI
-- Detect online and offline status
-- Create restaurant menu pages
-- Add React Router
+- Render full restaurant menus
+- Add menu categories and menu items
+- Add a Show All button
+- Add online/offline detection
 - Build cart functionality
 - Add real authentication
 - Connect a FastAPI backend
-- Store data in PostgreSQL
+- Store restaurants, menus and orders in PostgreSQL
+- Add checkout and order tracking
 
 ## Author
 

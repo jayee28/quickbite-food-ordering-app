@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import RestaurantCard from "./RestaurentCard";
 import Shimmer from './Shimmer.jsx';
 import Search from './Search.jsx';
+import { Link } from 'react-router-dom';
+
 
 const Body = () =>{
 const [resList, setResList] =  useState([])
@@ -40,14 +42,15 @@ const fetchData = async ()=>{
       <main className="main-container">
         <h2 className="section-title">Popular Restaurants</h2>
         <div className="restaurant-container">
-          {resList.map((restaurant) => {
-            return (
-              <RestaurantCard
-                key={restaurant.id}
-                resData={restaurant}
-              />
-            );
-          })}
+          {resList.map((restaurant) => (
+            <Link
+              className="restaurant-link"
+              key={restaurant.id}
+              to={`/restaurants/${restaurant.id}`}
+            >
+              <RestaurantCard resData={restaurant} />
+            </Link>
+          ))}
         </div>
       </main>
       

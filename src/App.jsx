@@ -2,7 +2,6 @@ import "./App.css";
 import Header from "./components/Header";
 import Body from "./components/Body";
 import { createBrowserRouter, Outlet  } from "react-router-dom";
-import About from "./components/About";
 import Contact from "./components/Contact";
 import ErrorPage from "./components/ErrorPage";
 import Footer from "./components/Footer";
@@ -13,6 +12,7 @@ import Shimmer from "./components/Shimmer";
 
 
 const Grocery = lazy(() => import("./components/Grocery"));
+const About = lazy(()=>import("./components/About"))
 const AppLayout = () =>{
   return (
     <div className="app">
@@ -33,7 +33,7 @@ export const appRouter =  createBrowserRouter([
       element:<Body/>
     },{
       path:"/about",
-      element:<About/>
+      element:<Suspense fallback={<Shimmer/>}><About/></Suspense>
     },{
     path:"/contact",
     element:<Contact/>

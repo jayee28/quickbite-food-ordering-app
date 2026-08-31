@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-import RestaurantCard from "./RestaurentCard";
+import RestaurantCard, { withPromotedLabel} from "./RestaurentCard";
 import Shimmer from './Shimmer.jsx';
 import Search from './Search.jsx';
 import { Link } from 'react-router-dom';
 
-
 const Body = () =>{
 const [resList, setResList] =  useState([])
 const [allRestaurants, setAllRestaurants] = useState([]);
+const RestaurantCardWithPromoted = withPromotedLabel(RestaurantCard);
+
 
 useEffect(()=>{
   fetchData()
@@ -48,7 +49,8 @@ const fetchData = async ()=>{
               key={restaurant.id}
               to={`/restaurants/${restaurant.id}`}
             >
-              <RestaurantCard resData={restaurant} />
+              {restaurant.avgRating >4.5 ? <RestaurantCardWithPromoted resData={restaurant}/> : <RestaurantCard resData={restaurant} />}
+              
             </Link>
           ))}
         </div>

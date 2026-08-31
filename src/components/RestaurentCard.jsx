@@ -12,8 +12,6 @@ const RestaurantCard = ({ resData }) => {
     sla: { slaString, lastMileTravelString },
   } = resData;
 
-
-
   return (
     <div className="restaurant-card">
       <div className="restaurant-image-container">
@@ -54,6 +52,18 @@ const RestaurantCard = ({ resData }) => {
       </div>
     </div>
   );
+};
+
+export const withPromotedLabel = (RestaurantCard) => {
+  return (props) => {
+    return (
+      <div className="promoted-card-wrapper">
+        <span className="promoted-label">Promoted</span>
+
+        <RestaurantCard {...props} />
+      </div>
+    );
+  };
 };
 
 export default RestaurantCard

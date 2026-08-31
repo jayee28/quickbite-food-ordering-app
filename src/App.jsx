@@ -8,7 +8,11 @@ import ErrorPage from "./components/ErrorPage";
 import Footer from "./components/Footer";
 import Cart from "./components/Cart";
 import RestaurentMenu from "./components/RestaurentMenu";
+import { lazy, Suspense } from "react";
+import Shimmer from "./components/Shimmer";
 
+
+const Grocery = lazy(() => import("./components/Grocery"));
 const AppLayout = () =>{
   return (
     <div className="app">
@@ -39,6 +43,10 @@ export const appRouter =  createBrowserRouter([
   },{
     path:"/restaurants/:resId",
     element:<RestaurentMenu/>
+
+  },{
+    path:"/grocery",
+    element:<Suspense fallback={<Shimmer/>}><Grocery/></Suspense>
 
   }],
     errorElement:<ErrorPage/>

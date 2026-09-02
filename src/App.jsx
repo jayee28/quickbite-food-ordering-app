@@ -6,21 +6,26 @@ import Contact from "./components/Contact";
 import ErrorPage from "./components/ErrorPage";
 import Footer from "./components/Footer";
 import Cart from "./components/Cart";
-import RestaurentMenu from "./components/RestaurentMenu";
 import { lazy, Suspense } from "react";
 import Shimmer from "./components/Shimmer";
+import RestaurantMenu from "./components/RestaurantMenu";
+import {Provider} from "react-redux"
+import appStore from "../utills/appStore";
 
 
 const Grocery = lazy(() => import("./components/Grocery"));
 const About = lazy(()=>import("./components/About"))
 const AppLayout = () =>{
   return (
-    <div className="app">
-      {/* Header */}
-      <Header/>
-      <Outlet />
-      <Footer/>
-    </div>
+    <Provider store={appStore}>
+      <div className="app">
+        {/* Header */}
+        <Header/>
+        <Outlet />
+        <Footer/>
+      </div>
+    </Provider>
+
   )
 }
 
@@ -42,7 +47,7 @@ export const appRouter =  createBrowserRouter([
     element:<Cart/>
   },{
     path:"/restaurants/:resId",
-    element:<RestaurentMenu/>
+    element:<RestaurantMenu/>
 
   },{
     path:"/grocery",

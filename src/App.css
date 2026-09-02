@@ -938,3 +938,60 @@ body {
 
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
 }
+
+.accordion {
+  width: 700px;
+  margin: 20px auto;
+  padding: 16px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.accordion-header h3 {
+  margin: 0;
+}
+
+.accordion-body {
+  margin-top: 16px;
+  border-top: 1px solid #ddd;
+}
+
+.menu-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.menu-item h4,
+.menu-item p {
+  margin: 4px 0;
+}
+.menu-category {
+  margin: 20px 0;
+  padding: 16px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.category-header h2 {
+  margin: 0;
+}
+
+.category-header span {
+  font-size: 18px;
+}
